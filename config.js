@@ -21,7 +21,7 @@ const NEGOCIO = {
   direccion: "Carr. Costera del Golfo, Plan de Ayala, Poza Rica de Hidalgo, Veracruz, México",
   semana: "09:00 a 18:00",
   sabado: "09:30 a 18:00",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=Radiadores+Mar%C3%ADn+Poza+Rica+Veracruz",
+  mapsUrl: "https://maps.app.goo.gl/VjhC9Xs4UgX9dpdTA",
   // Añadir solo opiniones reales y autorizadas.
   resenas: []
 };

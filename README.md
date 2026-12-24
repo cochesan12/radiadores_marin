@@ -1,20 +1,26 @@
-# Radiadores Marín — versión 2
+# Radiadores Marín — versión 3
 
 Sitio comercial estático construido con HTML, CSS y JavaScript vanilla.
 
-## Qué cambió
+## Cambios de esta versión
 
-- Se recuperó e integró el logotipo original que venía en el prototipo anterior (`assets/images/logo.png`).
-- El cotizador guiado es ahora la acción principal: necesidad → tipo de vehículo/equipo → datos opcionales → resumen → WhatsApp.
-- El mensaje de WhatsApp reúne la información elegida y escrita. El usuario todavía debe revisarlo y pulsar **Enviar** en WhatsApp.
-- Los campos de marca, modelo/equipo, año, descripción, nombre y teléfono alternativo son opcionales. Esto permite cotizar maquinaria, tractocamiones y equipos con datos no estandarizados.
-- Se eliminó la navegación duplicada de servicios/radiadores/tapas y los catálogos con precios de ejemplo.
-- Se conservó una opción para solicitudes de talleres o negocios, sin publicar precios de mayoreo no confirmados.
-- Se retiró la categoría “Cosméticos” y los productos ajenos al giro de radiadores.
-- Se combinaron “Lavado” y “Mantenimiento” para evitar dos categorías casi iguales.
-- Se eliminaron testimonios vacíos y afirmaciones de servicio a domicilio que no estaban confirmadas.
-- Se añadieron botones destacados de cotización y llamada; en móviles permanecen visibles en una barra inferior.
-- Se mantuvieron dirección y horarios como pendientes de confirmación. El botón de Maps busca el negocio por nombre, no afirma una dirección exacta.
+- Se aplicó una identidad visual amarillo patito, combinada con grafito, negro y fondos crema. Los botones amarillos utilizan texto oscuro para mantener el contraste.
+- Se conservaron el logotipo del taller, las secciones comerciales y la estructura ligera sin frameworks.
+- En la portada aparecen tres acciones principales: cotizar, llamar al 782 243 5973 y abrir la ubicación exacta compartida por el negocio en Google Maps.
+- El enlace de ubicación está centralizado en `config.js` y se reutiliza en portada, contacto, ubicación y barra móvil.
+
+## Cotizador guiado
+
+El primer menú contiene estas opciones y en este orden:
+
+1. **No estoy seguro, necesito orientación**: abre WhatsApp directamente con un mensaje para pedir orientación.
+2. **Mantenimiento o limpieza**: marca → modelo → año → resumen → WhatsApp.
+3. **Reparación o revisión**: el mismo recorrido, con un cuadro opcional para describir la falla.
+4. **Soy negocio o empresa**: ofrece primero el botón para contactar directamente por WhatsApp; debajo permite elegir maquinaria, camiones y tractocamiones, motores o máquinas estacionarias, u otro equipo. Al seleccionar un tipo, permite añadir marca, modelo, año, empresa y descripción, todos opcionales.
+
+En los selectores de marca, modelo y año, la primera opción es respectivamente **No sé la marca**, **No sé el modelo** y **No sé el año**. Cuando el cliente conoce marca o modelo, también puede elegir otra opción y escribir el dato. El catálogo de marcas y modelos está en `script.js` y se puede ampliar fácilmente. La lista de años es un selector de identificación del vehículo; no es un verificador de compatibilidad de refacciones.
+
+El cotizador construye un mensaje de WhatsApp. No envía datos a un servidor y el cliente debe revisar y pulsar **Enviar** en WhatsApp.
 
 ## Ejecutar localmente
 
@@ -30,14 +36,16 @@ Abra `http://localhost:8000` en el navegador.
 
 https://cochesan12.github.io/radiadores_marin/
 
-GitHub Pages sirve la rama `main` desde la raíz del repositorio. Al subir cambios a `main`, Pages actualiza el sitio automáticamente. `robots.txt` y `sitemap.xml` ya usan este dominio. El archivo `_headers` puede usarse en Cloudflare Pages; GitHub Pages no lo aplica.
+GitHub Pages sirve la rama `main` desde la raíz del repositorio y publica automáticamente los cambios enviados a `main`. `robots.txt` y `sitemap.xml` apuntan al dominio del sitio. El archivo `_headers` se conserva para Cloudflare Pages; GitHub Pages no lo aplica.
 
-Antes de confirmar información comercial, verifique la dirección y los horarios con el negocio. La página los presenta como pendientes. Las ilustraciones SVG de `assets/images/` son provisionales; conviene sustituirlas por fotos autorizadas cuando estén disponibles. Revise los botones de teléfono y WhatsApp en un celular real.
+La dirección y los horarios aparecen como pendientes de confirmación. Las ilustraciones SVG son provisionales; sustituirlas por fotos autorizadas cuando estén disponibles. Revise llamada, WhatsApp y Maps desde un celular real.
 
-## Datos del negocio
+## Datos confirmados
 
-Los datos principales están en `config.js`. El teléfono y WhatsApp confirmados son `782 243 5973`.
+- Nombre: Radiadores Marín.
+- Teléfono y WhatsApp: 782 243 5973.
+- Ubicación de Google Maps: `https://maps.app.goo.gl/VjhC9Xs4UgX9dpdTA`.
+- Especialidad: radiadores y sistemas de enfriamiento.
+- Vehículos/equipos: autos, camionetas, camiones y tractocamiones, maquinaria y motores estacionarios.
 
-## Nota sobre el cotizador
-
-El cotizador no envía datos a un servidor ni almacena información. Construye un mensaje de WhatsApp mediante `wa.me`; el visitante debe confirmar el envío dentro de WhatsApp.
+Los datos principales están en `config.js`. La dirección y los horarios escritos en la página siguen marcados como pendientes de confirmación.
