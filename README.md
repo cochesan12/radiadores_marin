@@ -1,45 +1,43 @@
-# Radiadores Marín — sitio web
+# Radiadores Marín — versión 2
 
-Sitio comercial estático desarrollado con HTML, CSS y JavaScript vanilla.
+Sitio comercial estático construido con HTML, CSS y JavaScript vanilla.
 
-## Sitio publicado
+## Qué cambió
 
-https://cochesan12.github.io/radiadores_marin/
-
-GitHub Pages sirve la rama `main` desde la raíz del repositorio. Para publicar cambios, suba los archivos de esta carpeta a `main`; GitHub Pages actualizará el sitio automáticamente.
+- Se recuperó e integró el logotipo original que venía en el prototipo anterior (`assets/images/logo.png`).
+- El cotizador guiado es ahora la acción principal: necesidad → tipo de vehículo/equipo → datos opcionales → resumen → WhatsApp.
+- El mensaje de WhatsApp reúne la información elegida y escrita. El usuario todavía debe revisarlo y pulsar **Enviar** en WhatsApp.
+- Los campos de marca, modelo/equipo, año, descripción, nombre y teléfono alternativo son opcionales. Esto permite cotizar maquinaria, tractocamiones y equipos con datos no estandarizados.
+- Se eliminó la navegación duplicada de servicios/radiadores/tapas y los catálogos con precios de ejemplo.
+- Se conservó una opción para solicitudes de talleres o negocios, sin publicar precios de mayoreo no confirmados.
+- Se retiró la categoría “Cosméticos” y los productos ajenos al giro de radiadores.
+- Se combinaron “Lavado” y “Mantenimiento” para evitar dos categorías casi iguales.
+- Se eliminaron testimonios vacíos y afirmaciones de servicio a domicilio que no estaban confirmadas.
+- Se añadieron botones destacados de cotización y llamada; en móviles permanecen visibles en una barra inferior.
+- Se mantuvieron dirección y horarios como pendientes de confirmación. El botón de Maps busca el negocio por nombre, no afirma una dirección exacta.
 
 ## Ejecutar localmente
 
-Desde esta carpeta, ejecute:
+Desde esta carpeta, ejecute un servidor estático. Por ejemplo, con Python:
 
 ```bash
 python -m http.server 8000
 ```
 
-Después abra <http://localhost:8000> en el navegador.
+Abra `http://localhost:8000` en el navegador.
+
+## Sitio publicado
+
+https://cochesan12.github.io/radiadores_marin/
+
+GitHub Pages sirve la rama `main` desde la raíz del repositorio. Al subir cambios a `main`, Pages actualiza el sitio automáticamente. `robots.txt` y `sitemap.xml` ya usan este dominio. El archivo `_headers` puede usarse en Cloudflare Pages; GitHub Pages no lo aplica.
+
+Antes de confirmar información comercial, verifique la dirección y los horarios con el negocio. La página los presenta como pendientes. Las ilustraciones SVG de `assets/images/` son provisionales; conviene sustituirlas por fotos autorizadas cuando estén disponibles. Revise los botones de teléfono y WhatsApp en un celular real.
 
 ## Datos del negocio
 
-Edite `config.js` para actualizar los datos centralizados.
+Los datos principales están en `config.js`. El teléfono y WhatsApp confirmados son `782 243 5973`.
 
-- Teléfono confirmado: `782 243 5973`.
-- WhatsApp confirmado: <https://wa.me/527822435973>.
-- Especialidad: radiadores y sistemas de enfriamiento.
-- Vehículos: autos, camionetas, camiones y tractocamiones, maquinaria y motores estacionarios.
-- La dirección y los horarios aparecen en el sitio como pendientes de verificación.
+## Nota sobre el cotizador
 
-El formulario no envía datos a un servidor: construye un mensaje y abre WhatsApp para que el cliente lo revise y lo envíe.
-
-## Logotipo e imágenes
-
-El negocio cuenta con logotipo, pero el archivo no venía incluido en el ZIP recibido. El encabezado conserva el nombre en texto mientras `logo` esté vacío. Las ilustraciones SVG de `assets/images/` son marcadores provisionales, no fotografías de trabajos reales ni del establecimiento. Sustitúyalas por imágenes autorizadas y actualice sus rutas y textos alternativos en `index.html`.
-
-## Datos pendientes de confirmar
-
-- Verificar la dirección exacta y el punto del mapa.
-- Confirmar los horarios.
-- Incorporar el logotipo y fotografías reales autorizadas.
-- Añadir una imagen `og:image` de 1200 × 630 px para compartir el sitio en redes sociales.
-- Confirmar cada servicio mostrado con el negocio.
-
-`sitemap.xml` y `robots.txt` apuntan al dominio actual de GitHub Pages. GitHub Pages no admite el archivo `_headers` de Cloudflare Pages.
+El cotizador no envía datos a un servidor ni almacena información. Construye un mensaje de WhatsApp mediante `wa.me`; el visitante debe confirmar el envío dentro de WhatsApp.
