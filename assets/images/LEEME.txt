@@ -1,0 +1,4 @@
+Las imágenes SVG de esta carpeta son ilustraciones provisionales.
+Sustitúyalas por fotografías reales y autorizadas antes de publicar.
+El logotipo original no estaba incluido en el ZIP recibido.
+Ruta prevista para el logotipo: assets/images/logo.png

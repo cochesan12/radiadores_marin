@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cochesan12.github.io/radiadores_marin/sitemap.xml
